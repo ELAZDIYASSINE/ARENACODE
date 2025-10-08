@@ -1,0 +1,192 @@
+openapi: 3.0.3
+info:
+  title: CodeArena API
+  version: 0.1.0
+servers:
+  - url: http://localhost:4000
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  time:
+                    type: string
+  /api/auth/register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad request
+        '409':
+          description: Conflict
+  /api/auth/login:
+    post:
+      summary: Login with username or email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [usernameOrEmail, password]
+              properties:
+                usernameOrEmail:
+                  type: string
+                password:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized
+  /api/me:
+    get:
+      summary: Get current user (requires Bearer JWT)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized
+  /api/challenges:
+    get:
+      summary: List challenges
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Create challenge (auth required)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChallengeInput'
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad request
+        '409':
+          description: Conflict
+  /api/challenges/{slug}:
+    get:
+      summary: Get challenge by slug
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Not found
+  /api/submissions:
+    post:
+      summary: Submit a solution (auth required)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [challengeId, language, code]
+              properties:
+                challengeId:
+                  type: string
+                language:
+                  type: string
+                  enum: [python, javascript]
+                code:
+                  type: string
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  /api/submissions/mine:
+    get:
+      summary: List my submissions (auth required)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    TestCase:
+      type: object
+      properties:
+        input:
+          type: string
+        output:
+          type: string
+        hidden:
+          type: boolean
+    ChallengeInput:
+      type: object
+      required: [title, slug, description]
+      properties:
+        title:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        starterCode:
+          type: object
+          properties:
+            python:
+              type: string
+            javascript:
+              type: string
+        testCases:
+          type: array
+          items:
+            $ref: '#/components/schemas/TestCase'

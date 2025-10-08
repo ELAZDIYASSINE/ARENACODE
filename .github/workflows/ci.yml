@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Backend install and test
+        working-directory: backend
+        run: |
+          npm ci
+          npm test
+      - name: Frontend install and build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Sandbox install
+        working-directory: sandbox
+        run: |
+          npm ci
+      - name: Build Docker images
+        run: |
+          docker build -t codearena-backend:ci ./backend
+          docker build -t codearena-frontend:ci ./frontend
+          docker build -t codearena-sandbox:ci ./sandbox

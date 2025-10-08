@@ -1,0 +1,67 @@
+import { useEffect, useState } from 'react'
+import { endpoints } from '../api'
+import { Card } from '../components/Card'
+import Button from '../components/Button'
+
+export default function Me(){
+  const [user, setUser] = useState(null)
+  const [subs, setSubs] = useState([])
+  const [err, setErr] = useState('')
+
+  useEffect(() => {
+    let mounted = true
+    Promise.all([endpoints.me(), endpoints.mySubs()])
+      .then(([me, my]) => { if (!mounted) return; setUser(me.user); setSubs(my) })
+      .catch(e => setErr(String(e.message||e)))
+    return () => { mounted = false }
+  }, [])
+
+  function logout(){ localStorage.removeItem('token'); window.location.href = '/' }
+
+  if (!localStorage.getItem('token')) return <Card title="Authentication required"><div>Please login.</div></Card>
+
+  return (
+    <div className="grid" style={{ gap: 16 }}>
+      {err && <div className="badge hard" style={{ display:'inline-block' }}>{err}</div>}
+
+      <Card title="My Profile" right={<Button onClick={logout}>Logout</Button>}>
+        {user ? (
+          <div className="grid grid-3">
+            <div className="card"><div className="card-body"><div className="muted">User ID</div><div>{user.id}</div></div></div>
+            <div className="card"><div className="card-body"><div className="muted">Username</div><div>{user.username}</div></div></div>
+            <div className="card"><div className="card-body"><div className="muted">Rating</div><div>{user.rating ?? 1200}</div></div></div>
+          </div>
+        ) : (
+          <div>Loading…</div>
+        )}
+      </Card>
+
+      <Card title="My Submissions">
+        <div style={{ overflowX: 'auto' }}>
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Challenge</th>
+                <th>Passed</th>
+                <th>Score</th>
+                <th>Time (ms)</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody>
+              {subs.map(s => (
+                <tr key={s._id}>
+                  <td title={s.challenge}>{String(s.challenge).slice(0,8)}…</td>
+                  <td>{s.passed ? <span className="badge success">yes</span> : <span className="badge hard">no</span>}</td>
+                  <td>{s.score}</td>
+                  <td>{s.timeMs}</td>
+                  <td>{new Date(s.createdAt).toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </div>
+  )
+}
