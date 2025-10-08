@@ -18,18 +18,18 @@ jobs:
       - name: Backend install + build
         run: |
           cd backend
-          npm ci
+          npm install
           npm run build --if-present
 
       # Frontend
       - name: Frontend install + build
         run: |
           cd frontend
-          npm ci
+          npm install
           npm run build
 
       # Sandbox
       - name: Sandbox install
         run: |
           cd sandbox
-          npm ci
+          npm install
