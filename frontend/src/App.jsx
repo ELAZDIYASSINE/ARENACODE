@@ -8,6 +8,7 @@ import Navbar from './components/Navbar.jsx'
 import Solve from './pages/Solve.jsx'
 import Quizzes from './pages/Quizzes.jsx'
 import Quiz from './pages/Quiz.jsx'
+import Leaderboard from './pages/Leaderboard.jsx'
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/quizzes" element={<Quizzes />} />
             <Route path="/quizzes/:slug" element={<Quiz />} />
             <Route path="/challenges/:slug/solve" element={<Solve />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/me" element={<Me />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -12,6 +12,7 @@ export default function Navbar(){
         <nav className="navlinks">
           <Link to="/">Home</Link>
           <Link to="/quizzes">Quizzes</Link>
+          <Link to="/leaderboard">Leaderboard</Link>
           {token ? (
             <Link to="/me">Me</Link>
           ) : (
