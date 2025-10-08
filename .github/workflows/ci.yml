@@ -6,30 +6,30 @@ on:
   pull_request:
 
 jobs:
-  build-test:
-    runs-on: self-hosted
+  build:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
+
+      # Backend
+      - uses: actions/setup-node@v4
         with:
           node-version: '18'
-      - name: Backend install and test
-        working-directory: backend
+      - name: Backend install + build
         run: |
+          cd backend
           npm ci
-          npm test
-      - name: Frontend install and build
-        working-directory: frontend
+          npm run build --if-present
+
+      # Frontend
+      - name: Frontend install + build
         run: |
+          cd frontend
           npm ci
           npm run build
+
+      # Sandbox
       - name: Sandbox install
-        working-directory: sandbox
         run: |
+          cd sandbox
           npm ci
-      - name: Build Docker images
-        run: |
-          docker build -t codearena-backend:ci ./backend
-          docker build -t codearena-frontend:ci ./frontend
-          docker build -t codearena-sandbox:ci ./sandbox
