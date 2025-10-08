@@ -60,3 +60,7 @@ See `.env.example` for all variables. Important ones:
 - Seed 10+ algorithmic challenges with tests
 - Add unit/integration tests to reach 60%+ coverage
 - Kubernetes manifests (optional bonus)
+
+## CI/CD Trigger
+
+This line is added to trigger the Docker Publish workflow via a commit to main.
