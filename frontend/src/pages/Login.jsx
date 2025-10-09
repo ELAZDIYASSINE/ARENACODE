@@ -22,18 +22,18 @@ export default function Login(){
 
   return (
     <div className="container" style={{ maxWidth: 520 }}>
-      <Card title="Welcome back">
+      <Card title="Bon retour">
         <form onSubmit={onSubmit} className="stack">
           {err && <div className="badge hard" style={{ display:'inline-block' }}>{err}</div>}
           <div>
-            <label className="label">Username or Email</label>
-            <input className="input" placeholder="you@example.com" value={usernameOrEmail} onChange={e=>setU(e.target.value)} />
+            <label className="label">Nom d'utilisateur ou e-mail</label>
+            <input className="input" placeholder="vous@exemple.com" value={usernameOrEmail} onChange={e=>setU(e.target.value)} />
           </div>
           <div>
-            <label className="label">Password</label>
+            <label className="label">Mot de passe</label>
             <input className="input" placeholder="••••••••" type="password" value={password} onChange={e=>setP(e.target.value)} />
           </div>
-          <Button variant="primary">Login</Button>
+          <Button variant="primary">Connexion</Button>
         </form>
       </Card>
     </div>

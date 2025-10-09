@@ -25,7 +25,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
-        <footer className="footer">CodeArena • Real-time coding battles</footer>
+        <footer className="footer">CodeArena • Duels de code en temps réel</footer>
       </BrowserRouter>
     </div>
   )

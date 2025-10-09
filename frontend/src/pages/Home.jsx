@@ -12,12 +12,12 @@ export default function Home() {
       <section className="card" style={{ overflow: 'hidden' }}>
         <div className="card-body" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 24 }}>
           <div>
-            <div className="badge" style={{ marginBottom: 10 }}>Status: {health === 'ok' ? <span className="badge success">online</span> : 'checking...'}</div>
-            <h1 style={{ margin: '6px 0 10px', fontSize: 36 }}>Compete. Code. Conquer.</h1>
-            <p style={{ opacity: .9, lineHeight: 1.7 }}>CodeArena is a real-time coding platform with live rooms, leaderboards and secure execution. Join public rooms or create private battles and climb the ranks.</p>
+            <div className="badge" style={{ marginBottom: 10 }}>Statut : {health === 'ok' ? <span className="badge success">en ligne</span> : 'vérification…'}</div>
+            <h1 style={{ margin: '6px 0 10px', fontSize: 36 }}>Affrontez. Codez. Gagnez.</h1>
+            <p style={{ opacity: .9, lineHeight: 1.7 }}>CodeArena est une plateforme de programmation en temps réel avec salons en direct, classements et exécution sécurisée. Rejoignez des salons publics ou créez des duels privés et grimpez au classement.</p>
             <div style={{ display: 'flex', gap: 12, marginTop: 16 }}>
-              <a href="/challenges" className="btn primary">Explore Challenges</a>
-              <a href="/register" className="btn">Get Started</a>
+              <a href="/challenges" className="btn primary">Parcourir les défis</a>
+              <a href="/register" className="btn">Créer un compte</a>
             </div>
           </div>
           <div className="card" style={{ background: 'linear-gradient(180deg, rgba(99,102,241,.12), rgba(13,17,23,.2))' }}>
@@ -30,19 +30,19 @@ export default function Home() {
       </section>
 
       <div className="grid grid-3">
-        <Card title="Live Battles">
-          Face rivals in real-time rooms with synchronized timers, chat and live scoring.
+        <Card title="Duels en direct">
+          Affrontez des rivaux dans des salons en temps réel avec minuteurs synchronisés, chat et score en direct.
         </Card>
-        <Card title="Secure Sandbox">
-          Isolated runners with time and memory limits ensure fair, safe execution.
+        <Card title="Sandbox sécurisée">
+          Des environnements isolés avec limites de temps et de mémoire garantissent une exécution sûre et équitable.
         </Card>
-        <Card title="Rank & Leaderboard">
-          Earn points for correctness and speed. Track your progress globally.
+        <Card title="Classement">
+          Gagnez des points pour la justesse et la rapidité. Suivez votre progression à l'échelle globale.
         </Card>
       </div>
 
-      <Card title="Developer Links" right={<a href="http://localhost:4000/docs" target="_blank" rel="noreferrer" className="btn">Open Swagger</a>}>
-        <div>Swagger Docs available at <code>http://localhost:4000/docs</code>.</div>
+      <Card title="Liens développeur" right={<a href="http://localhost:4000/docs" target="_blank" rel="noreferrer" className="btn">Ouvrir Swagger</a>}>
+        <div>Documentation Swagger disponible sur <code>http://localhost:4000/docs</code>.</div>
       </Card>
     </div>
   )

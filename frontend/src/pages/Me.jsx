@@ -18,34 +18,34 @@ export default function Me(){
 
   function logout(){ localStorage.removeItem('token'); window.location.href = '/' }
 
-  if (!localStorage.getItem('token')) return <Card title="Authentication required"><div>Please login.</div></Card>
+  if (!localStorage.getItem('token')) return <Card title="Authentification requise"><div>Veuillez vous connecter.</div></Card>
 
   return (
     <div className="grid" style={{ gap: 16 }}>
       {err && <div className="badge hard" style={{ display:'inline-block' }}>{err}</div>}
 
-      <Card title="My Profile" right={<Button onClick={logout}>Logout</Button>}>
+      <Card title="Mon profil" right={<Button onClick={logout}>Se déconnecter</Button>}>
         {user ? (
           <div className="grid grid-3">
-            <div className="card"><div className="card-body"><div className="muted">User ID</div><div>{user.id}</div></div></div>
-            <div className="card"><div className="card-body"><div className="muted">Username</div><div>{user.username}</div></div></div>
+            <div className="card"><div className="card-body"><div className="muted">ID utilisateur</div><div>{user.id}</div></div></div>
+            <div className="card"><div className="card-body"><div className="muted">Nom d'utilisateur</div><div>{user.username}</div></div></div>
             <div className="card"><div className="card-body"><div className="muted">Score</div><div>{subs.reduce((sum, s) => sum + (s.score || 0), 0)}</div></div></div>
           </div>
         ) : (
-          <div>Loading…</div>
+          <div>Chargement…</div>
         )}
       </Card>
 
-      <Card title="My Submissions">
+      <Card title="Mes soumissions">
         <div style={{ overflowX: 'auto' }}>
           <table className="table">
             <thead>
               <tr>
-                <th>Challenge</th>
-                <th>Passed</th>
+                <th>Défi</th>
+                <th>Réussi</th>
                 <th>Score</th>
-                <th>Time (ms)</th>
-                <th>When</th>
+                <th>Temps (ms)</th>
+                <th>Quand</th>
               </tr>
             </thead>
             <tbody>
@@ -54,7 +54,7 @@ export default function Me(){
                   <td title={typeof s.challenge === 'object' ? (s.challenge?.title || '') : String(s.challenge)}>
                     {typeof s.challenge === 'object' ? (s.challenge?.title || 'unknown') : String(s.challenge)}
                   </td>
-                  <td>{s.passed ? <span className="badge success">yes</span> : <span className="badge hard">no</span>}</td>
+                  <td>{s.passed ? <span className="badge success">oui</span> : <span className="badge hard">non</span>}</td>
                   <td>{s.score}</td>
                   <td>{s.timeMs}</td>
                   <td>{new Date(s.createdAt).toLocaleString()}</td>

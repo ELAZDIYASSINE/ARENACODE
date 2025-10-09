@@ -23,22 +23,22 @@ export default function Register(){
 
   return (
     <div className="container" style={{ maxWidth: 520 }}>
-      <Card title="Create your account">
+      <Card title="Créer votre compte">
         <form onSubmit={onSubmit} className="stack">
           {err && <div className="badge hard" style={{ display:'inline-block' }}>{err}</div>}
           <div>
-            <label className="label">Username</label>
-            <input className="input" placeholder="your handle" value={username} onChange={e=>setU(e.target.value)} />
+            <label className="label">Nom d'utilisateur</label>
+            <input className="input" placeholder="votre pseudo" value={username} onChange={e=>setU(e.target.value)} />
           </div>
           <div>
-            <label className="label">Email</label>
-            <input className="input" placeholder="you@example.com" value={email} onChange={e=>setE(e.target.value)} />
+            <label className="label">E-mail</label>
+            <input className="input" placeholder="vous@exemple.com" value={email} onChange={e=>setE(e.target.value)} />
           </div>
           <div>
-            <label className="label">Password</label>
+            <label className="label">Mot de passe</label>
             <input className="input" placeholder="••••••••" type="password" value={password} onChange={e=>setP(e.target.value)} />
           </div>
-          <Button variant="primary">Create account</Button>
+          <Button variant="primary">Créer un compte</Button>
         </form>
       </Card>
     </div>

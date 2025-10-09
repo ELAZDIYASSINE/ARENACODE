@@ -13,8 +13,8 @@ export default function Challenges(){
   return (
     <div className="grid" style={{ gap: 16 }}>
       <div className="row">
-        <h2 style={{ margin: 0 }}>Challenges</h2>
-        <span className="right muted">{items.length} items</span>
+        <h2 style={{ margin: 0 }}>Défis</h2>
+        <span className="right muted">{items.length} éléments</span>
       </div>
       {err && <div className="badge hard" style={{ display:'inline-block' }}>{err}</div>}
       <div className="grid grid-3">
@@ -23,7 +23,7 @@ export default function Challenges(){
             <div className="stack">
               <div className="muted">{(ch.description||'').slice(0, 140)}{(ch.description||'').length>140?'…':''}</div>
               <div className="row">
-                <a className="btn primary" href={`/challenges/${ch.slug}/solve`}>Solve</a>
+                <a className="btn primary" href={`/challenges/${ch.slug}/solve`}>Résoudre</a>
               </div>
             </div>
           </Card>

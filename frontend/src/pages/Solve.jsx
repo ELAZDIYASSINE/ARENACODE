@@ -30,7 +30,7 @@ export default function Solve(){
     setErr(''); setResult(null); setSubmitting(true)
     try{
       if (!localStorage.getItem('token')){
-        setErr('Please login to submit.'); setSubmitting(false); return
+        setErr('Veuillez vous connecter pour soumettre.'); setSubmitting(false); return
       }
       const body = { challengeId: challenge._id, language, code }
       const r = await endpoints.submit(body)
@@ -42,12 +42,12 @@ export default function Solve(){
   return (
     <div className="grid" style={{ gap:16 }}>
       {err && <div className="badge hard" style={{ display:'inline-block' }}>{err}</div>}
-      <Card title={challenge ? challenge.title : 'Loading…'} right={challenge && <span className={`badge ${challenge.difficulty}`}>{challenge.difficulty}</span>}>
+      <Card title={challenge ? challenge.title : 'Chargement…'} right={challenge && <span className={`badge ${challenge.difficulty}`}>{challenge.difficulty}</span>}>
         {challenge ? (
           <div className="grid" style={{ gap:16 }}>
             <div className="muted">{challenge.description}</div>
             <div className="row">
-              <label className="label">Language</label>
+              <label className="label">Langage</label>
               <select className="input" value={language} onChange={e=>setLanguage(e.target.value)} style={{ maxWidth: 220 }}>
                 <option value="javascript">JavaScript (Node)</option>
                 <option value="python">Python 3</option>
@@ -60,23 +60,23 @@ export default function Solve(){
               </div>
             </div>
             <div className="row">
-              <Button onClick={onSubmit} variant="primary" disabled={submitting}>{submitting ? 'Submitting…' : 'Submit Solution'}</Button>
-              <span className="muted">Your program should read input from stdin and print to stdout.</span>
+              <Button onClick={onSubmit} variant="primary" disabled={submitting}>{submitting ? 'Envoi…' : 'Soumettre la solution'}</Button>
+              <span className="muted">Votre programme doit lire l'entrée sur stdin et écrire la sortie sur stdout.</span>
             </div>
           </div>
         ) : (
-          <div>Loading…</div>
+          <div>Chargement…</div>
         )}
       </Card>
 
       {result && (
-        <Card title="Result">
+        <Card title="Résultat">
           <div className="grid" style={{ gap:12 }}>
             <div className="row" style={{ gap:8 }}>
               <span className={`badge ${result.ok ? 'success' : 'hard'}`}>{result.ok ? 'Correct' : 'Incorrect'}</span>
-              <span className="badge">Passed: {result.passedTests}/{result.totalTests}</span>
-              <span className="badge">Score: {result.score}</span>
-              <span className="badge">Time: {result.timeMs} ms</span>
+              <span className="badge">Réussis : {result.passedTests}/{result.totalTests}</span>
+              <span className="badge">Score : {result.score}</span>
+              <span className="badge">Temps : {result.timeMs} ms</span>
             </div>
             {Array.isArray(result.results) && (
               <div style={{ overflowX:'auto' }}>
@@ -84,11 +84,11 @@ export default function Solve(){
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th>Input</th>
-                      <th>Expected</th>
-                      <th>Actual</th>
-                      <th>Status</th>
-                      <th>Time (ms)</th>
+                      <th>Entrée</th>
+                      <th>Attendu</th>
+                      <th>Obtenu</th>
+                      <th>Statut</th>
+                      <th>Temps (ms)</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -98,7 +98,7 @@ export default function Solve(){
                         <td><pre style={{ margin:0 }}>{String(r.input).slice(0,120)}{String(r.input).length>120?'…':''}</pre></td>
                         <td><pre style={{ margin:0 }}>{String(r.expected)}</pre></td>
                         <td><pre style={{ margin:0 }}>{String(r.actual)}</pre></td>
-                        <td>{r.passed ? <span className="badge success">pass</span> : <span className="badge hard">fail</span>}</td>
+                        <td>{r.passed ? <span className="badge success">ok</span> : <span className="badge hard">échec</span>}</td>
                         <td>{r.timeMs}</td>
                       </tr>
                     ))}
@@ -110,10 +110,10 @@ export default function Solve(){
         </Card>
       )}
 
-      <Card title="Tips">
+      <Card title="Conseils">
         <div className="stack">
-          <div>• Your program receives the test input on stdin and must print the answer on stdout.</div>
-          <div>• Execution is limited to 5 seconds and ~128MB.</div>
+          <div>• Votre programme reçoit l'entrée de test sur stdin et doit écrire la réponse sur stdout.</div>
+          <div>• L'exécution est limitée à 5 secondes et ~128 Mo.</div>
         </div>
       </Card>
     </div>

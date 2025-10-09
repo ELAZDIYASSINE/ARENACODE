@@ -28,14 +28,14 @@ export default function Navbar(){
           <span>CodeArena</span>
         </div>
         <nav className="navlinks">
-          <Link to="/">Home</Link>
-          <Link to="/leaderboard">Leaderboard</Link>
+          <Link to="/">Accueil</Link>
+          <Link to="/leaderboard">Classement</Link>
           {token ? (
-            <Link to="/me">{username || 'Me'}</Link>
+            <Link to="/me">{username || 'Moi'}</Link>
           ) : (
             <>
-              <Link to="/login">Login</Link>
-              <Link to="/register" className="btn primary" style={{ padding: '8px 12px' }}>Get Started</Link>
+              <Link to="/login">Connexion</Link>
+              <Link to="/register" className="btn primary" style={{ padding: '8px 12px' }}>Créer un compte</Link>
             </>
           )}
         </nav>

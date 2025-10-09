@@ -20,18 +20,18 @@ export default function Leaderboard(){
   return (
     <div className="grid" style={{ gap:16 }}>
       {err && <div className="badge hard" style={{ display:'inline-block' }}>{err}</div>}
-      <Card title="Leaderboard">
+      <Card title="Classement">
         {loading ? (
-          <div>Loading…</div>
+          <div>Chargement…</div>
         ) : (
           <div style={{ overflowX:'auto' }}>
             <table className="table">
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>User</th>
-                  <th>Total Score</th>
-                  <th>Submissions</th>
+                  <th>Utilisateur</th>
+                  <th>Score total</th>
+                  <th>Soumissions</th>
                 </tr>
               </thead>
               <tbody>
