@@ -30,7 +30,6 @@ export default function Leaderboard(){
                 <tr>
                   <th>#</th>
                   <th>User</th>
-                  <th>Rating</th>
                   <th>Total Score</th>
                   <th>Submissions</th>
                 </tr>
@@ -40,7 +39,6 @@ export default function Leaderboard(){
                   <tr key={it.userId || idx}>
                     <td>{idx+1}</td>
                     <td>{it.username}</td>
-                    <td>{it.rating}</td>
                     <td>{it.totalScore}</td>
                     <td>{it.submissions}</td>
                   </tr>

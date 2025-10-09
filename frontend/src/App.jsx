@@ -6,8 +6,6 @@ import Challenges from './pages/Challenges.jsx'
 import Me from './pages/Me.jsx'
 import Navbar from './components/Navbar.jsx'
 import Solve from './pages/Solve.jsx'
-import Quizzes from './pages/Quizzes.jsx'
-import Quiz from './pages/Quiz.jsx'
 import Leaderboard from './pages/Leaderboard.jsx'
 
 export default function App() {
@@ -21,8 +19,6 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/challenges" element={<Challenges />} />
-            <Route path="/quizzes" element={<Quizzes />} />
-            <Route path="/quizzes/:slug" element={<Quiz />} />
             <Route path="/challenges/:slug/solve" element={<Solve />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/me" element={<Me />} />

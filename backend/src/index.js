@@ -12,7 +12,6 @@ import authRoutes from './routes/auth.js';
 import { requireAuth } from './middleware/auth.js';
 import challengesRoutes from './routes/challenges.js';
 import submissionsRoutes from './routes/submissions.js';
-import quizzesRoutes from './routes/quizzes.js';
 import leaderboardRoutes from './routes/leaderboard.js';
 import { registerSocketHandlers } from './realtime/socket.js';
 
@@ -57,7 +56,6 @@ app.get('/api/me', requireAuth, (req, res) => {
 // Domain routes
 app.use('/api/challenges', challengesRoutes);
 app.use('/api/submissions', submissionsRoutes);
-app.use('/api/quizzes', quizzesRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 
 // Server + Socket.io

@@ -10,10 +10,7 @@ const singleChallenge = {
   slug: 'sum-8-5',
   difficulty: 'easy',
   description: 'Crée un programme qui affiche la somme de 8 + 5. La sortie attendue est 13.',
-  starterCode: {
-    javascript: `// Affichez exactement 13\nconsole.log(13);\n`,
-    python: `# Affichez exactement 13\nprint(13, end='')\n`,
-  },
+  starterCode: {},
   testCases: [
     { input: '', output: '13', hidden: false },
     { input: '', output: '13', hidden: true },
@@ -26,10 +23,7 @@ const secondChallenge = {
   slug: 'product-3-4',
   difficulty: 'easy',
   description: 'Crée un programme qui affiche le produit de 3 × 4. La sortie attendue est 12.',
-  starterCode: {
-    javascript: `// Affichez exactement 12\nconsole.log(12);\n`,
-    python: `# Affichez exactement 12\nprint(12, end='')\n`,
-  },
+  starterCode: {},
   testCases: [
     { input: '', output: '12', hidden: false },
     { input: '', output: '12', hidden: true },

@@ -25,8 +25,5 @@ export const endpoints = {
   challenge: (slug) => api(`/challenges/${slug}`),
   submit: (body) => api('/submissions', { method: 'POST', body: JSON.stringify(body) }),
   mySubs: () => api('/submissions/mine'),
-  quizzes: (language) => api(`/quizzes${language ? `?language=${encodeURIComponent(language)}` : ''}`),
-  quiz: (slug) => api(`/quizzes/${slug}`),
-  submitQuiz: (id, answers) => api(`/quizzes/${id}/submit`, { method: 'POST', body: JSON.stringify({ answers }) }),
   leaderboard: () => api('/leaderboard'),
 }

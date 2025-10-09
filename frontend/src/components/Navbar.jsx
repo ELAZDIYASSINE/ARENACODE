@@ -1,7 +1,25 @@
 import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { endpoints } from '../api'
 
 export default function Navbar(){
   const token = localStorage.getItem('token')
+  const [username, setUsername] = useState(null)
+
+  useEffect(() => {
+    let ignore = false
+    async function load() {
+      if (!token) { setUsername(null); return }
+      try {
+        const data = await endpoints.me()
+        if (!ignore) setUsername(data?.user?.username || null)
+      } catch {
+        if (!ignore) setUsername(null)
+      }
+    }
+    load()
+    return () => { ignore = true }
+  }, [token])
   return (
     <header className="navbar">
       <div className="navbar-inner container">
@@ -10,11 +28,10 @@ export default function Navbar(){
           <span>CodeArena</span>
         </div>
         <nav className="navlinks">
-          <Link to="/">Home</Link>
-          <Link to="/quizzes">Quizzes</Link>
+          <Link to="/">Homee</Link>
           <Link to="/leaderboard">Leaderboard</Link>
           {token ? (
-            <Link to="/me">Me</Link>
+            <Link to="/me">{username || 'Me'}</Link>
           ) : (
             <>
               <Link to="/login">Login</Link>

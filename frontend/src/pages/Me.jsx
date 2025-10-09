@@ -29,7 +29,7 @@ export default function Me(){
           <div className="grid grid-3">
             <div className="card"><div className="card-body"><div className="muted">User ID</div><div>{user.id}</div></div></div>
             <div className="card"><div className="card-body"><div className="muted">Username</div><div>{user.username}</div></div></div>
-            <div className="card"><div className="card-body"><div className="muted">Rating</div><div>{user.rating ?? 1200}</div></div></div>
+            <div className="card"><div className="card-body"><div className="muted">Score</div><div>{subs.reduce((sum, s) => sum + (s.score || 0), 0)}</div></div></div>
           </div>
         ) : (
           <div>Loading…</div>
@@ -51,7 +51,9 @@ export default function Me(){
             <tbody>
               {subs.map(s => (
                 <tr key={s._id}>
-                  <td title={s.challenge}>{String(s.challenge).slice(0,8)}…</td>
+                  <td title={typeof s.challenge === 'object' ? (s.challenge?.title || '') : String(s.challenge)}>
+                    {typeof s.challenge === 'object' ? (s.challenge?.title || 'unknown') : String(s.challenge)}
+                  </td>
                   <td>{s.passed ? <span className="badge success">yes</span> : <span className="badge hard">no</span>}</td>
                   <td>{s.score}</td>
                   <td>{s.timeMs}</td>

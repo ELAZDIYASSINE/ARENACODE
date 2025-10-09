@@ -95,7 +95,8 @@ router.get('/mine', requireAuth, async (req, res) => {
   const items = await Submission.find({ user: req.user.id })
     .sort({ createdAt: -1 })
     .limit(50)
-    .select('-__v');
+    .select('-__v')
+    .populate('challenge', 'title slug');
   res.json(items);
 });
 
