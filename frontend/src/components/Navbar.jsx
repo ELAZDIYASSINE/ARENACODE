@@ -28,7 +28,7 @@ export default function Navbar(){
           <span>CodeArena</span>
         </div>
         <nav className="navlinks">
-          <Link to="/">Homee</Link>
+          <Link to="/">Home</Link>
           <Link to="/leaderboard">Leaderboard</Link>
           {token ? (
             <Link to="/me">{username || 'Me'}</Link>
