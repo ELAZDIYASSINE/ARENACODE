@@ -1,18 +1,21 @@
 :root{
-  --bg: #0f172a;
-  --bg-soft: #111827;
-  --surface: #111827;
-  --surface-2: #0b1220;
-  --text: #e5e7eb;
-  --muted: #9ca3af;
-  --primary: #6366f1;
-  --primary-600: #5458ee;
-  --primary-700: #4f46e5;
-  --success: #22c55e;
-  --warn: #f59e0b;
-  --danger: #ef4444;
-  --border: #1f2937;
-  --card: #0b1220;
+  /* Dark theme base */
+  --bg: #11140F; /* deep olive backdrop for CBE896 accent */
+  --bg-soft: #111520;
+  --surface: #151923;
+  --surface-2: #0F141E;
+  --text: #E5E7EB;
+  --muted: #9AA4B2;
+  /* CBE896 accent */
+  --primary: #CBE896;      /* base accent */
+  --primary-600: #B5D57F;  /* slightly darker */
+  --primary-700: #9FBE6B;  /* darkest for gradients */
+  --primary-contrast: #1A1D12; /* readable text on light-accent surfaces */
+  --success: #22C55E;
+  --warn: #F59E0B;
+  --danger: #EF4444;
+  --border: #232A36;
+  --card: #121826;
   --radius: 12px;
   --shadow: 0 10px 25px rgba(0,0,0,0.35);
 }
@@ -21,8 +24,9 @@
 html, body, #root { height: 100%; }
 body{
   margin: 0;
-  background: radial-gradient(1200px 800px at 10% -10%, rgba(99,102,241,.15), transparent 60%),
-              radial-gradient(1000px 600px at 110% 0%, rgba(34,197,94,.12), transparent 50%),
+  /* CBE896 accent glows */
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(203,232,150,.38), transparent 62%),
+              radial-gradient(1000px 600px at 110% 0%, rgba(169,201,106,.20), transparent 52%),
               var(--bg);
   color: var(--text);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
@@ -40,12 +44,12 @@ a:hover{ text-decoration: underline; }
 .navbar{
   position: sticky; top:0; z-index: 40;
   backdrop-filter: blur(10px);
-  background: rgba(15,23,42,.6);
+  background: linear-gradient(180deg, rgba(17,20,15,.72), rgba(17,20,15,.55));
   border-bottom: 1px solid var(--border);
 }
 .navbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px; }
 .brand{ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px; }
-.brand-badge{ width:28px; height:28px; border-radius:8px; background: linear-gradient(135deg, var(--primary), #3b82f6); box-shadow: var(--shadow); }
+.brand-badge{ width:28px; height:28px; border-radius:8px; background: linear-gradient(135deg, var(--primary), #8BA05B); box-shadow: var(--shadow); }
 .navlinks{ display:flex; gap:14px; align-items:center; }
 
 .card{
@@ -70,7 +74,7 @@ a:hover{ text-decoration: underline; }
   transition: all .18s ease;
 }
 .btn:hover{ transform: translateY(-1px); background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); }
-.btn.primary{ background: linear-gradient(180deg, var(--primary), var(--primary-700)); border-color: transparent; }
+.btn.primary{ background: linear-gradient(180deg, var(--primary), var(--primary-700)); border-color: var(--primary-600); color: var(--primary-contrast); }
 .btn.primary:hover{ filter: brightness(1.05); }
 .btn.ghost{ background: transparent; }
 
@@ -81,11 +85,12 @@ a:hover{ text-decoration: underline; }
 .label{ font-size:.9rem; color: var(--muted); margin-bottom:6px; display:block; }
 
 .badge{ display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius: 999px; font-size:.78rem; border:1px solid var(--border); }
-.badge.success{ background: rgba(34,197,94,.12); color: #86efac; }
-.badge.warn{ background: rgba(245,158,11,.12); color: #fde68a; }
-.badge.hard{ background: rgba(239,68,68,.12); color: #fecaca; }
-.badge.medium{ background: rgba(245,158,11,.12); color: #fde68a; }
-.badge.easy{ background: rgba(34,197,94,.12); color: #86efac; }
+/* Dark-friendly badge colors */
+.badge.success{ background: rgba(34,197,94,.12); color: #86EFAC; }
+.badge.warn{ background: rgba(245,158,11,.12); color: #FDE68A; }
+.badge.hard{ background: rgba(239,68,68,.12); color: #FECACA; }
+.badge.medium{ background: rgba(245,158,11,.12); color: #FDE68A; }
+.badge.easy{ background: rgba(34,197,94,.12); color: #86EFAC; }
 
 .footer{ margin-top: 40px; padding: 24px; color:var(--muted); border-top: 1px solid var(--border); text-align:center; opacity:.9 }
 

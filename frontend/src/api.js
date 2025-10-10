@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_BASE || 'http://localhost:4000/api'
+export const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:4000/api'
 
 export async function api(path, options = {}) {
   const token = localStorage.getItem('token')
@@ -7,7 +7,7 @@ export async function api(path, options = {}) {
     ...(options.headers || {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   }
-  const res = await fetch(`${API}${path}`, { ...options, headers })
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers })
   if (!res.ok) {
     let msg = `${res.status}`
     try { const data = await res.json(); msg = data.error || msg } catch {}
@@ -26,4 +26,10 @@ export const endpoints = {
   submit: (body) => api('/submissions', { method: 'POST', body: JSON.stringify(body) }),
   mySubs: () => api('/submissions/mine'),
   leaderboard: () => api('/leaderboard'),
+  // Chat
+  listMessages: (challengeId) => api(`/messages/${challengeId}`),
+  listRoomMessages: (room) => api(`/messages/room/${encodeURIComponent(room)}`),
+  createMessage: (body) => api('/messages', { method: 'POST', body: JSON.stringify(body) }),
+  updateMessage: (id, body) => api(`/messages/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+  deleteMessage: (id) => api(`/messages/${id}`, { method: 'DELETE' }),
 }

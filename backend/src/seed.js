@@ -30,6 +30,110 @@ const secondChallenge = {
   ],
 };
 
+// Third: difference 10 - 3 = 7
+const thirdChallenge = {
+  title: 'Différence 10 − 3',
+  slug: 'difference-10-3',
+  difficulty: 'easy',
+  description: 'Affiche la différence 10 − 3. La sortie attendue est 7.',
+  starterCode: {},
+  testCases: [
+    { input: '', output: '7', hidden: false },
+    { input: '', output: '7', hidden: true },
+  ],
+};
+
+// Fourth: sum 20 + 22 = 44
+const fourthChallenge = {
+  title: 'Somme 20 + 22',
+  slug: 'sum-20-22',
+  difficulty: 'easy',
+  description: 'Affiche la somme 20 + 22. La sortie attendue est 42.',
+  starterCode: {},
+  testCases: [
+    { input: '', output: '42', hidden: false },
+    { input: '', output: '42', hidden: true },
+  ],
+};
+
+// Fifth: product 7 × 6 = 42
+const fifthChallenge = {
+  title: 'Produit 7 × 6',
+  slug: 'product-7-6',
+  difficulty: 'easy',
+  description: 'Affiche le produit de 7 × 6. La sortie attendue est 42.',
+  starterCode: {},
+  testCases: [
+    { input: '', output: '42', hidden: false },
+    { input: '', output: '42', hidden: true },
+  ],
+};
+
+// Sixth: double of 21 = 42
+const sixthChallenge = {
+  title: 'Double de 21',
+  slug: 'double-21',
+  difficulty: 'easy',
+  description: 'Affiche le double de 21. La sortie attendue est 42.',
+  starterCode: {},
+  testCases: [
+    { input: '', output: '42', hidden: false },
+    { input: '', output: '42', hidden: true },
+  ],
+};
+
+// Seventh: square of 9 = 81
+const seventhChallenge = {
+  title: 'Carré de 9',
+  slug: 'square-9',
+  difficulty: 'easy',
+  description: 'Affiche le carré de 9. La sortie attendue est 81.',
+  starterCode: {},
+  testCases: [
+    { input: '', output: '81', hidden: false },
+    { input: '', output: '81', hidden: true },
+  ],
+};
+
+// Eighth: cube of 3 = 27
+const eighthChallenge = {
+  title: 'Cube de 3',
+  slug: 'cube-3',
+  difficulty: 'easy',
+  description: 'Affiche le cube de 3. La sortie attendue est 27.',
+  starterCode: {},
+  testCases: [
+    { input: '', output: '27', hidden: false },
+    { input: '', output: '27', hidden: true },
+  ],
+};
+
+// Ninth: factorial of 5 = 120
+const ninthChallenge = {
+  title: 'Factorielle de 5',
+  slug: 'factorial-5',
+  difficulty: 'easy',
+  description: 'Affiche la factorielle de 5. La sortie attendue est 120.',
+  starterCode: {},
+  testCases: [
+    { input: '', output: '120', hidden: false },
+    { input: '', output: '120', hidden: true },
+  ],
+};
+
+// Tenth: sum 1..10 = 55
+const tenthChallenge = {
+  title: 'Somme de 1 à 10',
+  slug: 'sum-1-10',
+  difficulty: 'easy',
+  description: 'Affiche la somme des nombres de 1 à 10. La sortie attendue est 55.',
+  starterCode: {},
+  testCases: [
+    { input: '', output: '55', hidden: false },
+    { input: '', output: '55', hidden: true },
+  ],
+};
+
 const challenges = [
   {
     title: 'Two Sum',
@@ -149,7 +253,18 @@ async function main(){
   await mongoose.connect(MONGO_URI);
   // Remove all existing challenges and keep only the single one
   await Challenge.deleteMany({});
-  const simpleChallenges = [singleChallenge, secondChallenge];
+  const simpleChallenges = [
+    singleChallenge,
+    secondChallenge,
+    thirdChallenge,
+    fourthChallenge,
+    fifthChallenge,
+    sixthChallenge,
+    seventhChallenge,
+    eighthChallenge,
+    ninthChallenge,
+    tenthChallenge,
+  ];
   for (const c of simpleChallenges){
     await Challenge.updateOne(
       { slug: c.slug },

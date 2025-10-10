@@ -13,6 +13,7 @@ import { requireAuth } from './middleware/auth.js';
 import challengesRoutes from './routes/challenges.js';
 import submissionsRoutes from './routes/submissions.js';
 import leaderboardRoutes from './routes/leaderboard.js';
+import messagesRoutes from './routes/messages.js';
 import { registerSocketHandlers } from './realtime/socket.js';
 
 const PORT = process.env.PORT || 4000;
@@ -28,7 +29,8 @@ mongoose
 
 // App
 const app = express();
-app.use(helmet());
+// Relax CSP for Swagger UI assets
+app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: false }));
 app.use(cors({ origin: CORS_ORIGIN, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan('dev'));
@@ -57,6 +59,7 @@ app.get('/api/me', requireAuth, (req, res) => {
 app.use('/api/challenges', challengesRoutes);
 app.use('/api/submissions', submissionsRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/messages', messagesRoutes);
 
 // Server + Socket.io
 const server = http.createServer(app);
